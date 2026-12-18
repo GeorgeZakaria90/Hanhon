@@ -94,8 +94,8 @@ async function checkout(){
       memo: 'طلب من متجر 37037 - '+cart.length+' منتج',
       metadata: {order: Date.now(), items: cart.map(c=>c.name)}
     }, {
-      onReadyForServerApproval: (paymentId)=>{ console.log('Approval needed',paymentId); },
-      onReadyForServerCompletion: (paymentId, txid)=>{ console.log('Complete',paymentId,txid); },
+      onReadyForServerApproval: async (paymentId)=>{ await fetch('/api/approve',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({paymentId})}); },
+onReadyForServerCompletion: async (paymentId, txid)=>{ await fetch('/api/complete',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({paymentId,txid})}); },
       onCancel: ()=>alert('تم إلغاء الدفع'),
       onError: (e)=>alert('خطأ في الدفع: '+e.message)
     });
