@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>37037 | ملابس أطفال</title>
+<script src="https://sdk.minepi.com/pi-sdk.js"></script>
+<style>
+*{box-sizing:border-box;font-family:system-ui}
+body{margin:0;background:#FFF7FB;color:#222}
+header{background:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;box-shadow:0 2px 10px #0001;z-index:10}
+.logo{font-weight:900;font-size:26px;color:#FF4D8D} .logo span{color:#2AA5FF}
+.btn{background:#FF4D8D;color:#fff;border:0;padding:10px 18px;border-radius:999px;font-weight:700;cursor:pointer}
+.btn2{background:#222;color:#fff;border:0;padding:10px 16px;border-radius:999px;cursor:pointer}
+.hero{background:linear-gradient(135deg,#FFD6E8,#CDEBFF);padding:28px 16px;text-align:center;border-radius:0 0 28px 28px}
+.hero h1{margin:5px 0;font-size:32px} .hero p{color:#555}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px 12px 120px}
+.card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 4px 14px #0001}
+.card img{width:100%;height:180px;object-fit:cover;background:#FFE3F0}
+.card .p{padding:10px} .price{color:#FF4D8D;font-weight:900}
+.card button{width:100%;margin-top:8px;background:#2AA5FF;color:#fff;border:0;padding:9px;border-radius:10px;font-weight:700}
+#cart{position:fixed;bottom:0;left:0;right:0;background:#fff;padding:12px 16px;box-shadow:0 -5px 20px #0002;display:flex;justify-content:space-between;align-items:center}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">37037<span>.pi</span></div>
+  <button class="btn" id="loginBtn" onclick="loginPi()">دخول بـ Pi</button>
+</header>
+<div class="hero">
+  <h1>ملابس أطفال بتحبها العيلة كلها 👶</h1>
+  <p>بيجامات - سالوبتات - عربيات - شرابات - فانلات | توصيل في جميع المحافظات</p>
+  <button class="btn" onclick="document.getElementById('grid').scrollIntoView()">تسوق دلوقتي</button>
+</div>
+
+<div class="grid" id="grid">
+  <div class="card"><div style="height:180px;background:#FFD6E8;display:flex;align-items:center;justify-content:center;font-size:50px">👧</div><div class="p"><b>بيجامة بناتي - قطن 100%</b><br><small>المقاس: 2 - 10 سنين</small><br><div class="price">2.5 Pi - 350 ج</div><button onclick="addToCart(2.5,350)">أضف للسلة +</button></div></div>
+  <div class="card"><div style="height:180px;background:#FFE3F0;display:flex;align-items:center;justify-content:center;font-size:50px">👶</div><div class="p"><b>سالوبت بناتي - وردي</b><br><small>المقاس: 0 - 2 سنة</small><br><div class="price">2.9 Pi - 400 ج</div><button onclick="addToCart(2.9,400)">أضف للسلة +</button></div></div>
+  <div class="card"><div style="height:180px;background:#CDEBFF;display:flex;align-items:center;justify-content:center;font-size:50px">🦖</div><div class="p"><b>سالوبت أولادي - ديناصور</b><br><small>المقاس: 0 - 2 سنة</small><br><div class="price">2.9 Pi - 400 ج</div><button onclick="addToCart(2.9,400)">أضف للسلة +</button></div></div>
+  <div class="card"><div style="height:180px;background:#D6F5FF;display:flex;align-items:center;justify-content:center;font-size:50px">👦</div><div class="p"><b>بيجامة أولادي</b><br><small>المقاس: 2 - 10 سنين</small><br><div class="price">2.5 Pi - 350 ج</div><button onclick="addToCart(2.5,350)">أضف للسلة +</button></div></div>
+  <div class="card"><div style="height:180px;background:#FFF0C2;display:flex;align-items:center;justify-content:center;font-size:50px">🛒</div><div class="p"><b>عربية أطفال - مودرن</b><br><small>من الولادة</small><br><div class="price">20 Pi - 2800 ج</div><button onclick="addToCart(20,2800)">أضف للسلة +</button></div></div>
+  <div class="card"><div style="height:180px;background:#E8D9FF;display:flex;align-items:center;justify-content:center;font-size:50px">🧦</div><div class="p"><b>شرابات - باك 5 قطع</b><br><small>1 - 8 سنين</small><br><div class="price">1.1 Pi - 150 ج</div><button onclick="addToCart(1.1,150)">أضف للسلة +</button></div></div>
+  <div class="card"><div style="height:180px;background:#D9FFE8;display:flex;align-items:center;justify-content:center;font-size:50px">👕</div><div class="p"><b>فانلات - باك 3 قطع</b><br><small>2 - 12 سنة</small><br><div class="price">1.6 Pi - 220 ج</div><button onclick="addToCart(1.6,220)">أضف للسلة +</button></div></div>
+</div>
+
+<div id="cart">
+  <div><b>السلة:</b> <span id="count">0</span> منتج | <b id="totalPi">0 Pi</b> <small id="totalEgp"></small></div>
+  <button class="btn2" onclick="checkout()">ادفع بـ Pi 🪙</button>
+</div>
+<a href="https://wa.me/201284144329?text=أهلا، عايز أطلب من متجر 37037" style="position:fixed;bottom:80px;left:15px;background:#25D366;color:#fff;padding:14px 18px;border-radius:999px;text-decoration:none;font-weight:700;box-shadow:0 4px 12px #0003;z-index:99">واتساب 📲</a>
+<script>
+let cartCount=0, totalPi=0, totalEgp=0;
+if(typeof Pi !== 'undefined'){ Pi.init({ version: "2.0", sandbox: true }); }
+function addToCart(pi,egp){ cartCount++; totalPi+=pi; totalEgp+=egp; document.getElementById('count').innerText=cartCount; document.getElementById('totalPi').innerText=totalPi.toFixed(1)+' Pi'; document.getElementById('totalEgp').innerText='('+totalEgp+' ج)'; alert('تمت الإضافة للسلة ✅'); }
+async function loginPi(){
+  if(typeof Pi === 'undefined'){ alert('افتح من Pi Browser'); return; }
+  try{ const auth = await Pi.authenticate(['username','payments'], ()=>{}); document.getElementById('loginBtn').innerText='أهلاً '+auth.user.username+' ✅'; alert('أهلاً بيك يا '+auth.user.username+' 👋'); }catch(e){ alert('تم إلغاء الدخول'); }
+}
+async function checkout(){
+  if(cartCount==0) return alert('السلة فاضية');
+  if(typeof Pi === 'undefined'){ alert('افتح من Pi Browser عشان الدفع يشتغل'); return; }
+  try{
+    await Pi.createPayment({ amount: totalPi, memo: 'طلب من متجر 37037 - '+cartCount+' منتج', metadata: {order: Date.now()} }, {
+      onReadyForServerApproval: async (paymentId)=>{ console.log(paymentId); },
+      onReadyForServerCompletion: async (paymentId, txid)=>{ alert('تم الدفع بنجاح ✅ شكراً لطلبك!'); cartCount=0; totalPi=0; totalEgp=0; document.getElementById('count').innerText='0'; document.getElementById('totalPi').innerText='0 Pi'; document.getElementById('totalEgp').innerText=''; },
+      onCancel: ()=>alert('تم إلغاء الدفع'),
+      onError: (e)=>alert('خطأ في الدفع: '+(e.message||e))
+    });
+  }catch(e){ alert('خطأ: '+(e.message||'افتح من Pi Browser')); }
+}
+</script>
+</body>
+</html>
